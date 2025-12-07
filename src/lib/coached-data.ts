@@ -78,7 +78,7 @@ export function generateNewResult(existingResults: MockResult[]): MockResult {
   }
 
   const newResult: MockResult = {
-    id: latestId + 1,
+    id: Date.now(), // Use a unique timestamp for the ID
     date: new Date().toISOString().split('T')[0],
     kneeAngle: Math.round(kneeAngle),
     cadence: Math.round(cadence),
