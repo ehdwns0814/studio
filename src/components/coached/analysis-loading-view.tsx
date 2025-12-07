@@ -18,14 +18,15 @@ export default function AnalysisLoadingView({ setView, from }: AnalysisLoadingVi
   useEffect(() => {
     const processResult = async () => {
       try {
-        const explanation = await explainRunningRisks({
-          kneeAngle: newResult.kneeAngle,
-          cadence: newResult.cadence,
-          leanAngle: newResult.leanAngle,
-          riskLevel: newResult.riskLevel,
-        });
+        // AI call is temporarily disabled to avoid API key errors.
+        // const explanation = await explainRunningRisks({
+        //   kneeAngle: newResult.kneeAngle,
+        //   cadence: newResult.cadence,
+        //   leanAngle: newResult.leanAngle,
+        //   riskLevel: newResult.riskLevel,
+        // });
 
-        const resultWithExplanation = { ...newResult, explanation: explanation.explanation };
+        const resultWithExplanation = { ...newResult, explanation: "AI 코칭 기능이 일시적으로 비활성화되었습니다." };
         
         // Add new result to mock data (in a real app, this would be a DB call)
         initialMockResults.unshift(resultWithExplanation);
